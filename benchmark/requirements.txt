@@ -1,0 +1,6 @@
+fabric==3.0.0
+matplotlib==3.3.4
+decorator==5.1.1
+asyncssh==2.14.2
+aliyun-python-sdk-core==2.16.0
+aliyun-python-sdk-ecs==4.24.19

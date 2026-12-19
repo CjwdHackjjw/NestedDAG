@@ -1,0 +1,56 @@
+{
+  "provider": "aliyun",
+  "ssh_user": "ubuntu",
+  "key": {
+    "name": "<SSH_KEY_PAIR_NAME>",
+    "path": "~/.ssh/benchmark"
+  },
+  "port": 5000,
+  "repo": {
+    "name": "<REPOSITORY_NAME>",
+    "url": "<REPOSITORY_URL>",
+    "branch": "sailfish-blips"
+  },
+  "instances": {
+    "name": "<TESTBED_ID>",
+    "type": "ecs.g8i.4xlarge",
+    "regions": [
+      "cn-hangzhou",
+      "cn-beijing",
+      "cn-heyuan",
+      "cn-shanghai",
+      "cn-shenzhen"
+    ]
+  },
+  "aliyun": {
+    "access_key_id": "",
+    "access_key_secret": "",
+    "region_config": {
+      "cn-hangzhou": {
+        "security_group_id": "<SECURITY_GROUP_ID>",
+        "vswitch_id": "<VSWITCH_ID>",
+        "image_id": "<IMAGE_ID>"
+      },
+      "cn-beijing": {
+        "security_group_id": "<SECURITY_GROUP_ID>",
+        "vswitch_id": "<VSWITCH_ID>",
+        "image_id": "<IMAGE_ID>"
+      },
+      "cn-heyuan": {
+        "security_group_id": "<SECURITY_GROUP_ID>",
+        "vswitch_id": "<VSWITCH_ID>",
+        "image_id": "<IMAGE_ID>"
+      },
+      "cn-shanghai": {
+        "security_group_id": "<SECURITY_GROUP_ID>",
+        "vswitch_id": "<VSWITCH_ID>",
+        "image_id": "<IMAGE_ID>"
+      },
+      "cn-shenzhen": {
+        "security_group_id": "<SECURITY_GROUP_ID>",
+        "vswitch_id": "<VSWITCH_ID>",
+        "image_id": "<IMAGE_ID>"
+      }
+    }
+  }
+}
