@@ -1,0 +1,90 @@
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 30 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 3,000 tx/s
+ Transaction size: 512 B
+ Execution time: 62 s
+
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 50,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 2,188 tx/s
+ Consensus BPS: 1,120,423 B/s
+ Consensus latency: 1,072 ms
+
+ End-to-end TPS: 2,186 tx/s
+ End-to-end BPS: 1,119,175 B/s
+ End-to-end latency: 1,267 ms
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 30 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 3,000 tx/s
+ Transaction size: 512 B
+ Execution time: 62 s
+
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 50,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 2,246 tx/s
+ Consensus BPS: 1,150,116 B/s
+ Consensus latency: 1,074 ms
+
+ End-to-end TPS: 2,243 tx/s
+ End-to-end BPS: 1,148,390 B/s
+ End-to-end latency: 1,301 ms
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 30 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 3,000 tx/s
+ Transaction size: 512 B
+ Execution time: 62 s
+
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 2,160 tx/s
+ Consensus BPS: 1,106,107 B/s
+ Consensus latency: 1,013 ms
+
+ End-to-end TPS: 2,157 tx/s
+ End-to-end BPS: 1,104,342 B/s
+ End-to-end latency: 1,195 ms
+-----------------------------------------

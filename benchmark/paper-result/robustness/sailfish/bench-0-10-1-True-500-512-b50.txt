@@ -1,0 +1,64 @@
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 10 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 500 tx/s
+ Transaction size: 512 B
+ Execution time: 61 s
+
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 364 tx/s
+ Consensus BPS: 186,202 B/s
+ Consensus latency: 183 ms
+ Consensus leader latency: 89 ms
+ Consensus non leader latency: 175 ms
+
+ End-to-end TPS: 363 tx/s
+ End-to-end BPS: 186,013 B/s
+ End-to-end latency: 269 ms
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 10 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 500 tx/s
+ Transaction size: 512 B
+ Execution time: 121 s
+
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 373 tx/s
+ Consensus BPS: 191,224 B/s
+ Consensus latency: 187 ms
+ Consensus leader latency: 90 ms
+ Consensus non leader latency: 178 ms
+
+ End-to-end TPS: 373 tx/s
+ End-to-end BPS: 191,126 B/s
+ End-to-end latency: 273 ms
+-----------------------------------------

@@ -1,0 +1,102 @@
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 30 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 1,800 tx/s
+ Transaction size: 512 B
+ Execution time: 63 s
+
+ Consensus mode: async
+ Leader timeout delay: 5,000 ms
+ Proposal timeout delay: 15,000 ms
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 1,356 tx/s
+ Consensus BPS: 694,053 B/s
+ Consensus latency: 2,090 ms
+ Fast proposals (round > 1): 0
+
+ End-to-end TPS: 1,355 tx/s
+ End-to-end BPS: 693,876 B/s
+ End-to-end latency: 2,320 ms
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 30 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 1,800 tx/s
+ Transaction size: 512 B
+ Execution time: 62 s
+
+ Consensus mode: async
+ Leader timeout delay: 5,000 ms
+ Proposal timeout delay: 15,000 ms
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 1,361 tx/s
+ Consensus BPS: 696,887 B/s
+ Consensus latency: 2,068 ms
+ Fast proposals (round > 1): 0
+
+ End-to-end TPS: 1,361 tx/s
+ End-to-end BPS: 696,751 B/s
+ End-to-end latency: 2,297 ms
+-----------------------------------------
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 0 node(s)
+ Committee size: 30 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 1,800 tx/s
+ Transaction size: 512 B
+ Execution time: 62 s
+
+ Consensus mode: async
+ Leader timeout delay: 5,000 ms
+ Proposal timeout delay: 15,000 ms
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 1,367 tx/s
+ Consensus BPS: 700,022 B/s
+ Consensus latency: 2,214 ms
+ Fast proposals (round > 1): 0
+
+ End-to-end TPS: 1,358 tx/s
+ End-to-end BPS: 695,422 B/s
+ End-to-end latency: 2,449 ms
+-----------------------------------------

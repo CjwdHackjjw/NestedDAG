@@ -1,0 +1,32 @@
+
+-----------------------------------------
+ SUMMARY:
+-----------------------------------------
+ + CONFIG:
+ Faults: 3 node(s)
+ Committee size: 10 node(s)
+ Worker(s) per node: 1 worker(s)
+ Collocate primary and workers: True
+ Input rate: 4,900 tx/s
+ Transaction size: 512 B
+ Execution time: 52 s
+
+ Header size: 32 B
+ Max header delay: 5,000 ms
+ GC depth: 50 round(s)
+ Sync retry delay: 5,000 ms
+ Sync retry nodes: 3 node(s)
+ batch size: 500,000 B
+ Max batch delay: 20 ms
+
+ + RESULTS:
+ Consensus TPS: 4,366 tx/s
+ Consensus BPS: 2,235,148 B/s
+ Consensus latency: 2,376 ms
+ Consensus leader latency: 171 ms
+ Consensus non leader latency: 2,416 ms
+
+ End-to-end TPS: 4,355 tx/s
+ End-to-end BPS: 2,230,000 B/s
+ End-to-end latency: 6,105 ms
+-----------------------------------------
