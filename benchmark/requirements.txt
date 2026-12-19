@@ -1,0 +1,4 @@
+fabric==2.6.0
+matplotlib==3.3.4
+pyopenssl==24.2.1
+aliyun-python-sdk-core==2.16.0
