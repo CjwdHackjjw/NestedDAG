@@ -1,0 +1,204 @@
+# Copyright(C) Facebook, Inc. and its affiliates.
+from fabric import task
+
+from benchmark.local import LocalBench
+from benchmark.logs import ParseError, LogParser
+from benchmark.utils import PathMaker, Print
+from benchmark.plot import Ploter, PlotError
+from benchmark.aliyun_instance import InstanceManager
+from benchmark.remote import Bench, BenchError
+import os
+
+
+def _save_local_result(parser, bench, suffix, *, show_summary=False):
+    params = bench.node_parameters.json
+    filename = PathMaker.mode_result_file(
+        bench.faults, bench.nodes[0], bench.workers, bench.collocate,
+        bench.rate[0],
+        bench.tx_size, params['consensus_mode'], params['nesting_proposal'],
+        f"{suffix}-w{params['recovery_window']}", local=True,
+    )
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
+    summary = parser.result()
+    with open(filename, 'a') as output:
+        output.write(summary)
+    if show_summary:
+        print(summary)
+    Print.info(f'Saved results: {filename}')
+
+
+@task
+def local(ctx, debug=False, nesting_proposal=True):
+    ''' Run benchmarks on localhost using the partition settings below. '''
+    bench_params = {
+        'faults': 0,
+        'nodes': [10],
+        'workers': 1,
+        'collocate': True,
+        'rate': [20_000],
+        'tx_size': 512,
+        'duration': 80,
+        'runs': 1,
+    }
+    node_params = {
+        'timeout_delay': 5_000,  # ms
+        'proposal_timeout_delay': None,  # Defaults to timeout_delay.
+        'consensus_mode': 'async',
+        'nesting_proposal': nesting_proposal,
+        'recovery_window': 5,  # safety rounds
+        'header_size': 32,  # bytes
+        'max_header_delay': 5_000,  # ms
+        'gc_depth': 50,  # rounds
+        'sync_retry_delay': 5_000,  # ms
+        'sync_retry_nodes': 5,  # number of nodes
+        'batch_size': 500_000,  # bytes
+        'max_batch_delay': 20,  # ms
+
+        'simulate_partition': True,
+        'partition_start': 15_000,  # ms
+        'partition_duration': 10_000,  # ms
+        'partition_nodes': 5,
+    }
+
+    try:
+        simulate_partition = node_params.pop('simulate_partition')
+        partition_start = node_params.pop('partition_start')
+        partition_duration = node_params.pop('partition_duration')
+        partition_nodes = node_params.pop('partition_nodes')
+        window = None
+        suffix = 'local'
+        if simulate_partition:
+            window = (partition_start, partition_duration, partition_nodes)
+            suffix = f'local-partition-{partition_nodes}-{partition_start}-{partition_duration}'
+        bench = LocalBench(bench_params, node_params)
+        _save_local_result(bench.run(debug, partition=window), bench, suffix, show_summary=True)
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def create(ctx, nodes=2):
+    ''' Create a testbed'''
+    try:
+        InstanceManager.make().create_instances(nodes)
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def destroy(ctx):
+    ''' Destroy the testbed '''
+    try:
+        InstanceManager.make().terminate_instances()
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def start(ctx, max=2):
+    ''' Start at most `max` machines per data center '''
+    try:
+        InstanceManager.make().start_instances(max)
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def stop(ctx):
+    ''' Stop all machines '''
+    try:
+        InstanceManager.make().stop_instances()
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def info(ctx):
+    ''' Display connect information about all the available machines '''
+    try:
+        InstanceManager.make().print_info()
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def install(ctx):
+    ''' Install the codebase on all machines '''
+    try:
+        Bench(ctx).install()
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def remote(ctx, debug=False, nesting_proposal=True):
+    ''' Run a remote Blips benchmark. Rate is total tx/s, duration is seconds. '''
+    bench_params = {
+        'faults': 0,
+        'nodes': [10],
+        'workers': 1,
+        'collocate': True,
+        'rate': [2_500],
+        'tx_size': 512,
+        'duration': 120,
+        'runs': 1,
+    }
+    node_params = {
+        'header_size': 32,
+        'max_header_delay': 5_000,
+        'gc_depth': 50,
+        'sync_retry_delay': 5_000,
+        'sync_retry_nodes': 3,
+        'batch_size': 500_000,
+        'max_batch_delay': 20,
+        'timeout_delay': 5_000,
+        'proposal_timeout_delay': 5_000,  
+
+        'consensus_mode': 'async',
+        'nesting_proposal': nesting_proposal,
+        'recovery_window': 5,
+
+        'simulate_partition': True,
+        'partition_start': 50_000,  # ms
+        'partition_duration': 5_000,  # ms
+        'partition_nodes': 5,
+    }
+    try:
+        Bench(ctx).run(bench_params, node_params, debug)
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def plot(ctx):
+    ''' Plot performance using the logs generated by "fab remote" '''
+    plot_params = {
+        'faults': [0],
+        'nodes': [10, 20, 50],
+        'workers': [1],
+        'collocate': True,
+        'tx_size': 512,
+        'max_latency': [2_500, 4_500]
+    }
+    try:
+        Ploter.plot(plot_params)
+    except PlotError as e:
+        Print.error(BenchError('Failed to plot performance', e))
+
+
+@task
+def kill(ctx):
+    ''' Stop execution on all machines '''
+    try:
+        Bench(ctx).kill()
+    except BenchError as e:
+        Print.error(e)
+
+
+@task
+def logs(ctx):
+    ''' Print a summary of the logs '''
+    try:
+        print(LogParser.process('./logs', faults='?').result())
+    except ParseError as e:
+        Print.error(BenchError('Failed to parse logs', e))
